@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareerX — Discover Your Potential, Design Your Future</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand" data-nav="landing">
+        <img src="logo.jpg" alt="CareerX Logo" class="brand-logo" />
+        <div class="brand-text">
+          <span>CareerX</span>
+          <span>AI Career Mapper</span>
+        </div>
+      </div>
+
+      <ul class="nav-list" id="navList">
+        <li class="nav-item active" data-nav="landing"><span class="nav-icon">🚀</span> Home</li>
+        <li class="nav-item" data-nav="auth"><span class="nav-icon">🔐</span> Login / Register</li>
+        <li class="nav-item" data-nav="profile"><span class="nav-icon">👤</span> Student Profile</li>
+        <li class="nav-item" data-nav="analysis"><span class="nav-icon">🧠</span> AI Career Analysis</li>
+        <li class="nav-item" data-nav="recommendations"><span class="nav-icon">🎯</span> Top 5 Careers</li>
+        <li class="nav-item" data-nav="gaps"><span class="nav-icon">🔍</span> Find Your Gaps</li>
+        <li class="nav-item" data-nav="roadmap"><span class="nav-icon">🗺️</span> Learning Roadmap</li>
+        <li class="nav-item" data-nav="resume"><span class="nav-icon">📄</span> Resume Builder</li>
+        <li class="nav-item" data-nav="interview"><span class="nav-icon">🎤</span> Interview Prep</li>
+        <li class="nav-item" data-nav="dashboard"><span class="nav-icon">📊</span> Progress Dashboard</li>
+        <li class="nav-item" data-nav="mentor"><span class="nav-icon">🤖</span> CareerX Mentor</li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div class="user-pill" id="userPill">
+          <div class="user-avatar" id="userAvatar">?</div>
+          <div style="flex:1; min-width:0;">
+            <div id="userNameDisplay" style="font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Guest Student</div>
+            <div id="userStatusDisplay" style="font-size:0.72rem; color:var(--text-secondary);">Not signed in</div>
+          </div>
+        </div>
+        <button class="btn btn-secondary btn-sm" id="logoutBtn" style="display:none; width:100%;">Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="topbar">
+        <div style="display:flex; align-items:center; gap:0.75rem;">
+          <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+          <h2 id="pageTitle" style="font-size:1.1rem;">Welcome to CareerX</h2>
+        </div>
+        <div style="display:flex; align-items:center; gap:0.75rem;">
+          <span class="badge badge-cyan" id="readinessPill">Readiness: --%</span>
+          <button class="btn btn-primary btn-sm" data-nav="profile">Update Profile</button>
+        </div>
+      </header>
+
+      <div class="page-container">
+        <!-- 1. LANDING PAGE -->
+        <section class="view-section active" id="view-landing">
+          <div class="hero-section">
+            <span class="badge badge-purple" style="margin-bottom:1rem;">AI-Powered Career Mapping for Final-Year Students & Graduates</span>
+            <h1 class="hero-title">Discover Your Potential,<br><span class="gradient-text">Design Your Future.</span></h1>
+            <p class="hero-subtitle">
+              Confused about your career path? CareerX analyzes your skills, academics, projects, and goals to pinpoint your exact skill gaps, build a 30/60/90-day roadmap, optimize your resume, and coach you until you are industry-ready.
+            </p>
+            <p style="color:var(--cyan); font-weight:700; margin-bottom:1.75rem; letter-spacing:0.03em;">
+              "Know Your Gaps. Build Your Skills. Shape Your Future."
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" data-nav="auth">Get Started Free</button>
+              <button class="btn btn-secondary" id="landingDemoBtn">Try Instant Demo Profile</button>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="glass-card">
+              <h3 style="margin-bottom:0.5rem;">🧠 AI Career Analysis</h3>
+              <p style="color:var(--text-secondary); font-size:0.9rem;">Get an honest Career Readiness Score, skill radar chart, and Top 5 personalized career paths matched to your profile.</p>
+            </div>
+            <div class="glass-card">
+              <h3 style="margin-bottom:0.5rem;">🔍 Find Your Gaps & Fix Them</h3>
+              <p style="color:var(--text-secondary); font-size:0.9rem;">Identify missing skills, weak areas, and practical tasks with deadlines—plus constructive, motivating guidance.</p>
+            </div>
+            <div class="glass-card">
+              <h3 style="margin-bottom:0.5rem;">🤖 CareerX AI Mentor</h3>
+              <p style="color:var(--text-secondary); font-size:0.9rem;">Ask anything about placements, projects, or what to learn next—and get answers grounded in your actual profile.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. LOGIN / REGISTRATION -->
+        <section class="view-section" id="view-auth">
+          <div class="grid-2">
+            <div class="glass-card">
+              <div class="card-header">
+                <h3 class="card-title">🔐 Sign In to CareerX</h3>
+              </div>
+              <form id="loginForm">
+                <div class="form-group">
+                  <label class="form-label">Email Address</label>
+                  <input type="email" class="form-input" id="loginEmail" placeholder="student@college.edu" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Password</label>
+                  <input type="password" class="form-input" id="loginPassword" placeholder="••••••••" required />
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%; margin-bottom:0.75rem;">Sign In</button>
+              </form>
+              <button class="btn btn-secondary" id="authDemoBtn" style="width:100%;">⚡ Launch Demo Student Account</button>
+            </div>
+
+            <div class="glass-card">
+              <div class="card-header">
+                <h3 class="card-title">✨ Create Student Account</h3>
+              </div>
+              <form id="registerForm">
+                <div class="form-group">
+                  <label class="form-label">Full Name</label>
+                  <input type="text" class="form-input" id="regName" placeholder="e.g., Priya Sharma" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Email Address</label>
+                  <input type="email" class="form-input" id="regEmail" placeholder="priya@college.edu" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Password</label>
+                  <input type="password" class="form-input" id="regPassword" placeholder="Create a password" required />
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">Create Account & Build Profile</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. STUDENT PROFILE -->
+        <section class="view-section" id="view-profile">
+          <form id="profileForm" class="glass-card">
+            <div class="card-header">
+              <h3 class="card-title">👤 Student Academic & Career Profile</h3>
+              <button type="submit" class="btn btn-primary">Save & Run AI Analysis</button>
+            </div>
+
+            <div class="grid-3">
+              <div class="form-group">
+                <label class="form-label">Student Name *</label>
+                <input type="text" class="form-input" id="pName" required placeholder="Full Name" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">College Name *</label>
+                <input type="text" class="form-input" id="pCollege" required placeholder="e.g., NIT Trichy" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Degree & Department *</label>
+                <input type="text" class="form-input" id="pDegree" required placeholder="e.g., B.Tech Computer Science" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Graduation Year *</label>
+                <input type="text" class="form-input" id="pGradYear" required placeholder="e.g., 2026" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">CGPA or Percentage *</label>
+                <input type="text" class="form-input" id="pCgpa" required placeholder="e.g., 8.2 CGPA or 82%" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Preferred Career Field *</label>
+                <select class="form-select" id="pField">
+                  <option value="Full-Stack Software Engineering">Full-Stack Software Engineering</option>
+                  <option value="Data Science & AI">Data Science & AI</option>
+                  <option value="Backend Engineering">Backend Engineering</option>
+                  <option value="Cloud Computing">Cloud & DevOps</option>
+                  <option value="Cybersecurity">Cybersecurity</option>
+                  <option value="Product Management">Product & Business Analytics</option>
+                  <option value="UI/UX Design">Frontend & UI/UX Engineering</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label">Technical Skills (comma-separated) *</label>
+                <input type="text" class="form-input" id="pTechSkills" required placeholder="Python, JavaScript, SQL, Git, React" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Soft Skills (comma-separated) *</label>
+                <input type="text" class="form-input" id="pSoftSkills" required placeholder="Communication, Teamwork, Problem Solving" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Areas of Interest</label>
+                <input type="text" class="form-input" id="pInterests" placeholder="Web Dev, AI, Cloud, System Design" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Certifications</label>
+                <input type="text" class="form-input" id="pCerts" placeholder="AWS Cloud Practitioner, Coursera Python (or None)" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Internship Experience</label>
+                <input type="text" class="form-input" id="pInternships" placeholder="e.g., 2-month Web Dev Intern at XYZ (or None)" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Current Career Goal *</label>
+                <input type="text" class="form-input" id="pGoal" required placeholder="e.g., Land a Software Engineer role in 6 months" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Projects Completed (comma-separated)</label>
+              <textarea class="form-textarea" id="pProjects" placeholder="E-commerce Web App, Student Attendance Tracker, ML House Price Predictor"></textarea>
+            </div>
+
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label">Upload Resume (.txt, .md, .pdf, .docx)</label>
+                <input type="file" class="form-input" id="pResumeFile" accept=".txt,.md,.pdf,.doc,.docx" />
+                <small id="resumeFileStatus" style="color:var(--cyan);"></small>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Optional: Gemini API Key (for live LLM Mentor)</label>
+                <input type="password" class="form-input" id="pGeminiKey" placeholder="AIza... (optional, built-in AI works without it)" />
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <!-- 4. AI CAREER ANALYSIS -->
+        <section class="view-section" id="view-analysis">
+          <div id="analysisEmpty" class="glass-card" style="text-align:center; padding:3rem;">
+            <h3>No Analysis Yet</h3>
+            <p style="color:var(--text-secondary); margin:0.75rem 0 1.5rem;">Complete your Student Profile to generate your personalized AI Career Analysis.</p>
+            <button class="btn btn-primary" data-nav="profile">Go to Student Profile</button>
+          </div>
+
+          <div id="analysisContent" style="display:none;">
+            <div class="grid-4" style="margin-bottom:1.25rem;">
+              <div class="glass-card stat-card">
+                <span class="stat-label">Career Readiness Score</span>
+                <span class="stat-value gradient-text" id="anScore">0%</span>
+                <div class="progress-track"><div class="progress-fill" id="anScoreBar" style="width:0%"></div></div>
+              </div>
+              <div class="glass-card stat-card">
+                <span class="stat-label">Current Skill Level</span>
+                <span class="stat-value" id="anLevel" style="font-size:1.5rem; color:var(--cyan);">--</span>
+              </div>
+              <div class="glass-card stat-card">
+                <span class="stat-label">Top Recommended Role</span>
+                <span class="stat-value" id="anTopRole" style="font-size:1.15rem;">--</span>
+              </div>
+              <div class="glass-card stat-card">
+                <span class="stat-label">Missing Core Skills</span>
+                <span class="stat-value" id="anMissingCount" style="color:var(--amber);">0</span>
+              </div>
+            </div>
+
+            <div class="glass-card" style="margin-bottom:1.25rem;">
+              <div class="card-header">
+                <h3 class="card-title">🧠 AI Executive Summary</h3>
+                <button class="btn btn-secondary btn-sm" id="reanalyzeBtn">🔄 Re-run Analysis</button>
+              </div>
+              <p id="anSummary" style="color:var(--text-secondary);"></p>
+            </div>
+
+            <div class="grid-2" style="margin-bottom:1.25rem;">
+              <div class="glass-card">
+                <h3 class="card-title" style="margin-bottom:1rem;">📊 Skill Dimensions Radar</h3>
+                <canvas id="radarChart" height="240"></canvas>
+              </div>
+              <div class="glass-card">
+                <h3 class="card-title" style="margin-bottom:1rem;">📈 Top Role Match (%)</h3>
+                <canvas id="rolesBarChart" height="240"></canvas>
+              </div>
+            </div>
+
+            <div class="grid-3">
+              <div class="glass-card">
+                <h3 class="card-title" style="margin-bottom:0.75rem; color:var(--emerald);">💪 Strongest Skills</h3>
+                <div class="tag-list" id="anStrongest"></div>
+              </div>
+              <div class="glass-card">
+                <h3 class="card-title" style="margin-bottom:0.75rem; color:var(--amber);">⚠️ Improvement Areas</h3>
+                <ul id="anWeaknesses" style="padding-left:1.2rem; color:var(--text-secondary); font-size:0.9rem;"></ul>
+              </div>
+              <div class="glass-card">
+                <h3 class="card-title" style="margin-bottom:0.75rem; color:var(--rose);">🧩 Missing Industry Skills</h3>
+                <div class="tag-list" id="anMissing"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. TOP 5 CAREER RECOMMENDATIONS -->
+        <section class="view-section" id="view-recommendations">
+          <div class="card-header">
+            <div>
+              <h2>🎯 Top 5 Personalized Career Paths</h2>
+              <p style="color:var(--text-secondary); font-size:0.9rem;">Ranked by your skills, academic background, and career interests.</p>
+            </div>
+          </div>
+          <div id="recommendationsList" style="display:flex; flex-direction:column; gap:1.25rem;"></div>
+        </section>
+
+        <!-- 6. FIND YOUR GAPS & FIX THEM -->
+        <section class="view-section" id="view-gaps">
+          <div class="card-header">
+            <div>
+              <h2>🔍 Find Your Gaps & Fix Them</h2>
+              <p style="color:var(--text-secondary); font-size:0.9rem;">Constructive, actionable steps to turn your weaknesses into strengths.</p>
+            </div>
+          </div>
+          <div id="gapsList" class="grid-2"></div>
+        </section>
+
+        <!-- 7. PERSONALIZED LEARNING ROADMAP -->
+        <section class="view-section" id="view-roadmap">
+          <div class="card-header">
+            <div>
+              <h2>🗺️ Personalized Learning Roadmap</h2>
+              <p id="roadmapSubtitle" style="color:var(--text-secondary); font-size:0.9rem;">Choose your sprint duration and track completed tasks.</p>
+            </div>
+            <div style="display:flex; gap:0.5rem;">
+              <button class="btn btn-secondary btn-sm roadmap-dur-btn" data-dur="30">30-Day</button>
+              <button class="btn btn-secondary btn-sm roadmap-dur-btn" data-dur="60">60-Day</button>
+              <button class="btn btn-secondary btn-sm roadmap-dur-btn" data-dur="90">90-Day</button>
+            </div>
+          </div>
+          <div class="glass-card" style="margin-bottom:1.25rem;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem;">
+              <span style="font-weight:600;">Roadmap Completion</span>
+              <span id="roadmapProgressText" style="color:var(--cyan); font-weight:700;">0%</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" id="roadmapProgressBar" style="width:0%"></div></div>
+          </div>
+          <div id="roadmapSections" class="grid-2"></div>
+        </section>
+
+        <!-- 8. AI RESUME & PROFILE BUILDER -->
+        <section class="view-section" id="view-resume">
+          <div class="grid-2">
+            <div class="glass-card">
+              <div class="card-header">
+                <h3 class="card-title">📄 Your Resume Content</h3>
+                <button class="btn btn-primary btn-sm" id="optimizeResumeBtn">✨ Analyze & Improve</button>
+              </div>
+              <textarea class="form-textarea" id="resumeInputText" style="min-height:260px;" placeholder="Paste your existing resume text here, or upload it in Student Profile..."></textarea>
+            </div>
+            <div class="glass-card" id="resumeOutputCard">
+              <div class="card-header">
+                <h3 class="card-title">🚀 AI Resume & LinkedIn Suggestions</h3>
+                <button class="btn btn-secondary btn-sm" id="copySummaryBtn">Copy Summary</button>
+              </div>
+              <div id="resumeOutput" style="display:flex; flex-direction:column; gap:1rem; font-size:0.9rem;">
+                <p style="color:var(--text-secondary);">Click <strong>Analyze & Improve</strong> to identify missing sections, generate a tailored career summary, and get LinkedIn optimization tips (without inventing any fake qualifications).</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. INTERVIEW PREPARATION -->
+        <section class="view-section" id="view-interview">
+          <div class="grid-2">
+            <div class="glass-card">
+              <div class="card-header">
+                <h3 class="card-title">🎤 AI Mock Interview</h3>
+                <select class="form-select" id="interviewCategory" style="width:auto;">
+                  <option value="technical">Technical Interview</option>
+                  <option value="hr">HR & Behavioral</option>
+                  <option value="aptitude">Aptitude Practice</option>
+                </select>
+              </div>
+              <div id="interviewQuestionBox" style="background:rgba(6,11,25,0.6); padding:1rem; border-radius:var(--radius-sm); border:1px solid var(--border-glass); margin-bottom:1rem;">
+                <span class="badge badge-blue" id="interviewQBadge">Technical</span>
+                <p id="interviewQuestionText" style="margin-top:0.5rem; font-weight:600;"></p>
+              </div>
+              <div id="aptitudeOptions" style="display:none; flex-direction:column; gap:0.5rem; margin-bottom:1rem;"></div>
+              <div id="interviewTextAreaWrap">
+                <textarea class="form-textarea" id="interviewAnswerInput" placeholder="Type your answer here (use the STAR method for behavioral questions)..."></textarea>
+              </div>
+              <div style="display:flex; gap:0.75rem; margin-top:0.75rem;">
+                <button class="btn btn-primary" id="submitInterviewBtn">Get AI Feedback</button>
+                <button class="btn btn-secondary" id="nextQuestionBtn">Next Question →</button>
+              </div>
+            </div>
+
+            <div class="glass-card">
+              <div class="card-header">
+                <h3 class="card-title">💡 Feedback & Confidence Builder</h3>
+              </div>
+              <div id="interviewFeedbackBox" style="margin-bottom:1.25rem; color:var(--text-secondary);">
+                Submit an answer to receive instant AI scoring and actionable feedback.
+              </div>
+              <div style="background:var(--gradient-subtle); padding:1rem; border-radius:var(--radius-sm); border:1px solid var(--border-glass);">
+                <h4 style="margin-bottom:0.4rem;">🧘 Confidence-Building Exercise</h4>
+                <p style="font-size:0.85rem; color:var(--text-secondary);">
+                  <strong>90-Second Pitch:</strong> Introduce yourself, name 1 project you built, the hardest bug you solved, and why you're excited about your target role. Speak slowly and pause after key points.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 10. CAREER PROGRESS DASHBOARD -->
+        <section class="view-section" id="view-dashboard">
+          <div class="grid-4" style="margin-bottom:1.25rem;">
+            <div class="glass-card stat-card">
+              <span class="stat-label">Career Readiness</span>
+              <span class="stat-value gradient-text" id="dashReadiness">0%</span>
+            </div>
+            <div class="glass-card stat-card">
+              <span class="stat-label">Gaps Resolved</span>
+              <span class="stat-value" id="dashGapsResolved" style="color:var(--emerald);">0 / 0</span>
+            </div>
+            <div class="glass-card stat-card">
+              <span class="stat-label">Roadmap Tasks Done</span>
+              <span class="stat-value" id="dashTasksDone" style="color:var(--cyan);">0</span>
+            </div>
+            <div class="glass-card stat-card">
+              <span class="stat-label">Mock Interviews</span>
+              <span class="stat-value" id="dashInterviews" style="color:var(--purple);">0</span>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="glass-card">
+              <h3 class="card-title" style="margin-bottom:1rem;">📈 Before & After Readiness Progress</h3>
+              <canvas id="progressChart" height="220"></canvas>
+            </div>
+            <div class="glass-card">
+              <h3 class="card-title" style="margin-bottom:1rem;">🕒 Saved Analysis Snapshots</h3>
+              <div id="analysisHistoryList" style="display:flex; flex-direction:column; gap:0.65rem; max-height:240px; overflow-y:auto;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 11. AI CAREER MENTOR -->
+        <section class="view-section" id="view-mentor">
+          <div class="glass-card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">🤖 CareerX Mentor</h3>
+                <p style="color:var(--text-secondary); font-size:0.85rem;">Personalized guidance based on your submitted profile & skill gaps.</p>
+              </div>
+            </div>
+
+            <div class="tag-list" style="margin-bottom:1rem;">
+              <button class="btn btn-secondary btn-sm mentor-chip">Which career is suitable for me?</button>
+              <button class="btn btn-secondary btn-sm mentor-chip">What skills am I missing?</button>
+              <button class="btn btn-secondary btn-sm mentor-chip">How can I improve my weaknesses?</button>
+              <button class="btn btn-secondary btn-sm mentor-chip">What should I learn next?</button>
+              <button class="btn btn-secondary btn-sm mentor-chip">How can I prepare for placements?</button>
+              <button class="btn btn-secondary btn-sm mentor-chip">Which projects should I build?</button>
+            </div>
+
+            <div class="chat-container">
+              <div class="chat-messages" id="mentorMessages"></div>
+              <form class="chat-input-row" id="mentorForm">
+                <input type="text" class="form-input" id="mentorInput" placeholder="Ask CareerX Mentor anything about your career..." required />
+                <button type="submit" class="btn btn-primary">Send</button>
+              </form>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="db.js"></script>
+  <script src="ai-engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
